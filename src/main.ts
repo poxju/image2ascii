@@ -313,6 +313,11 @@ async function loadFromPath(path: string) {
 }
 
 async function openImageDialog() {
+  if (!isTauri()) {
+    els.fileInput.click();
+    return;
+  }
+
   const { open } = await import("@tauri-apps/plugin-dialog");
   const selected = await open({
     multiple: false,

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "build:web": "GITHUB_PAGES=true tsc && GITHUB_PAGES=true vite build",
     "preview": "vite preview",
+    "preview:web": "GITHUB_PAGES=true vite preview",
     "tauri": "tauri"
   },
   "dependencies": {

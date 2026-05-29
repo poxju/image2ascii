@@ -2,7 +2,9 @@
 
 Cross-platform desktop app that converts images into ASCII art. Built with [Tauri 2](https://tauri.app/) and TypeScript.
 
-Runs on **macOS**, **Windows**, and **Linux**.
+**Try it in your browser:** [poxju.github.io/image2ascii](https://poxju.github.io/image2ascii/)
+
+Runs on **macOS**, **Windows**, and **Linux** as a native app, or in any modern browser as a web app.
 
 ![Image2ASCII](https://img.shields.io/badge/Tauri-2-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue)
 
@@ -26,20 +28,32 @@ Runs on **macOS**, **Windows**, and **Linux**.
 source "$HOME/.cargo/env"   # if using rustup
 ```
 
+## Web app
+
+The same UI runs in the browser — no install required. GitHub Pages deploys automatically on every push to `main`.
+
+```bash
+npm install
+npm run build:web   # output in dist/
+npm run preview:web # local preview at /image2ascii/
+```
+
 ## Development
 
 ```bash
 npm install
-npm run tauri dev
+npm run tauri dev    # desktop app
+npm run dev          # browser only
 ```
 
 ## Build
 
 ```bash
-npm run tauri build
+npm run tauri build  # desktop installers
+npm run build:web    # static site for GitHub Pages
 ```
 
-Installers are written to `src-tauri/target/release/bundle/`.
+Desktop installers are written to `src-tauri/target/release/bundle/`.
 
 ## AI Optimize
 
