@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image2ASCII</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar">
+        <div class="brand">
+          <span class="brand-icon">◈</span>
+          <h1>Image2ASCII</h1>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="btn-open" class="primary">Open Image</button>
+          <button type="button" id="btn-copy" disabled>Copy</button>
+          <button type="button" id="btn-save-txt" disabled>Save .txt</button>
+          <button type="button" id="btn-save-html" disabled>Save .html</button>
+          <button type="button" id="btn-save-png" disabled>Save .png</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>Output</h2>
+
+            <label class="field compact">
+              <span>Characters</span>
+              <div class="range-row">
+                <input type="range" id="width" min="20" max="300" value="100" />
+                <output id="width-value">100</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Gradient</span>
+              <select id="charset">
+                <option value="standard">Standard</option>
+                <option value="simple" selected>Simple</option>
+                <option value="blocks">Blocks</option>
+                <option value="binary">Binary</option>
+              </select>
+            </label>
+
+            <label class="field compact">
+              <span>Space</span>
+              <div class="range-row">
+                <input type="range" id="space-density" min="50" max="200" value="100" />
+                <output id="space-density-value">1</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Aspect</span>
+              <div class="range-row">
+                <input type="range" id="char-aspect" min="35" max="65" value="50" />
+                <output id="char-aspect-value">0.50</output>
+              </div>
+            </label>
+
+            <div class="toggle-row">
+              <label class="toggle">
+                <input type="checkbox" id="colored" />
+                <span>Color</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="dither" />
+                <span>Dither</span>
+              </label>
+            </div>
+
+            <div class="ai-block">
+              <button type="button" id="btn-ai-optimize" class="ai-btn" disabled>
+                ✦ AI Optimize
+              </button>
+
+              <details class="ai-info">
+                <summary>How it works</summary>
+                <div class="ai-info-body">
+                  <p>
+                    AI Optimize picks conversion settings for your image in one
+                    click. It does <strong>not</strong> regenerate the image — it
+                    only tunes sliders and options for better ASCII output.
+                  </p>
+
+                  <h3>Default — local analysis</h3>
+                  <p>No API key needed. Everything runs on your device:</p>
+                  <ol>
+                    <li>Sample the image at low resolution</li>
+                    <li>
+                      Measure brightness, contrast, saturation, edge detail, and
+                      tone distribution
+                    </li>
+                    <li>
+                      Set characters, gradient, color/dither, and adjustment
+                      sliders from those stats
+                    </li>
+                    <li>Refresh the processed source and ASCII preview</li>
+                  </ol>
+                  <ul>
+                    <li>High detail → more characters, standard gradient</li>
+                    <li>Low detail → blocks gradient</li>
+                    <li>Dark images → higher brightness</li>
+                    <li>Flat contrast → contrast boost</li>
+                    <li>Grayscale photos → grayscale up, color off</li>
+                    <li>Colorful photos → color output on</li>
+                    <li>Soft images → sharpness up</li>
+                    <li>Smooth tones → dithering when helpful</li>
+                  </ul>
+
+                  <h3>Optional — Vision API</h3>
+                  <p>
+                    Add an OpenAI API key below to send a small preview to
+                    GPT-4o-mini vision. It returns recommended settings as JSON.
+                    If the request fails, local analysis is used instead. The
+                    key stays in your browser only.
+                  </p>
+
+                  <p class="ai-info-note">
+                    You can still tweak any slider afterward, or use Reset to
+                    restore defaults.
+                  </p>
+                </div>
+              </details>
+
+              <details class="ai-details">
+                <summary>Vision API key (optional)</summary>
+                <input
+                  type="password"
+                  id="ai-api-key"
+                  placeholder="sk-…"
+                  autocomplete="off"
+                />
+              </details>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Adjustments</h2>
+              <button type="button" id="btn-reset-settings" class="link-btn">Reset</button>
+            </div>
+
+            <label class="field compact">
+              <span>Brightness</span>
+              <div class="range-row">
+                <input type="range" id="brightness" min="0" max="200" value="100" />
+                <output id="brightness-value">100%</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Contrast</span>
+              <div class="range-row">
+                <input type="range" id="contrast" min="0" max="200" value="100" />
+                <output id="contrast-value">100%</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Saturation</span>
+              <div class="range-row">
+                <input type="range" id="saturation" min="0" max="200" value="100" />
+                <output id="saturation-value">100%</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Hue</span>
+              <div class="range-row">
+                <input type="range" id="hue" min="-180" max="180" value="0" />
+                <output id="hue-value">0°</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Grayscale</span>
+              <div class="range-row">
+                <input type="range" id="grayscale" min="0" max="100" value="0" />
+                <output id="grayscale-value">0%</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Sepia</span>
+              <div class="range-row">
+                <input type="range" id="sepia" min="0" max="100" value="0" />
+                <output id="sepia-value">0%</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Invert</span>
+              <div class="range-row">
+                <input type="range" id="invert" min="0" max="100" value="0" />
+                <output id="invert-value">0%</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Threshold</span>
+              <div class="range-row">
+                <input type="range" id="threshold" min="0" max="255" value="0" />
+                <output id="threshold-value">0</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Sharpness</span>
+              <div class="range-row">
+                <input type="range" id="sharpness" min="0" max="20" value="0" />
+                <output id="sharpness-value">0</output>
+              </div>
+            </label>
+
+            <label class="field compact">
+              <span>Edge</span>
+              <div class="range-row">
+                <input type="range" id="edge-detection" min="0" max="10" value="0" />
+                <output id="edge-detection-value">0</output>
+              </div>
+            </label>
+          </section>
+        </aside>
+
+        <main class="preview-split">
+          <section class="preview-pane">
+            <div class="pane-header">
+              <h2>Processed Source</h2>
+              <span class="meta" id="source-meta">—</span>
+            </div>
+            <div class="source-viewport" id="source-viewport">
+              <input type="file" id="file-input" accept="image/*" hidden />
+              <div class="drop-zone" id="drop-zone">
+                <div class="drop-placeholder" id="drop-placeholder">
+                  <p>Drop an image here</p>
+                  <p class="hint">PNG, JPG, GIF, WebP, BMP</p>
+                </div>
+              </div>
+              <img id="source-preview" alt="Processed source preview" hidden />
+              <div class="empty-state" id="source-empty">
+                <p>Open or drop an image to preview adjustments.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="output-pane">
+            <div class="pane-header">
+              <h2>ASCII Output</h2>
+              <span class="meta" id="output-meta">—</span>
+            </div>
+            <div class="ascii-viewport" id="ascii-viewport">
+              <pre id="ascii-output" class="ascii-plain"></pre>
+              <pre id="ascii-colored" class="ascii-colored" hidden></pre>
+              <div class="empty-state" id="empty-state">
+                <p>ASCII art will appear here.</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
